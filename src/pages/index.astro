@@ -1,0 +1,264 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const ventures = [
+	{
+		name: 'EthBlend',
+		url: 'https://ethblend.com',
+		description: 'AI-powered platform for checking vehicle compatibility with E20 fuel.',
+		status: 'Live',
+	},
+	{
+		name: 'Mobile Copilot AI',
+		url: 'https://mobilecopilot.ai',
+		description: 'Your Mobile Command Center. AI That Executes. Not Chat.',
+		status: 'Soon',
+	},
+	{
+		name: 'Stealth',
+		url: '#',
+		description: 'Redefining the boundaries of digital interaction.',
+		status: 'In Development',
+	},
+];
+
+const email = 'team@zenxayu.com';
+
+// Structured Data for SEO
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@type': 'Organization',
+	name: 'ZenXAyu Technologies',
+	url: 'https://zenxayu.com',
+	logo: 'https://zenxayu.com/favicon.svg',
+	description: 'ZenXAyu Technologies is a product studio building the future of AI and Consumer Tech.',
+	email: email,
+	sameAs: [],
+	foundingDate: '2024',
+	areaServed: 'Worldwide',
+	knowsAbout: ['Artificial Intelligence', 'Consumer Technology', 'Product Development', 'Innovation'],
+};
+---
+
+<Layout title="ZenXAyu Technologies">
+	<!-- Structured Data -->
+	<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+	<header class="site-header">
+		<div class="logo">
+			<span>ZenXAyu</span>
+		</div>
+		<a class="contact-link" href={`mailto:${email}`}>Contact</a>
+	</header>
+
+	<main class="site-main">
+		<section class="hero">
+			<h1>
+				Building the future<br />
+				of <span class="highlight">AI</span> & <span class="highlight">Consumer Tech</span>.
+			</h1>
+		</section>
+
+		<section class="ventures">
+			<div class="section-header">
+				<h2>Ventures</h2>
+				<div class="line"></div>
+			</div>
+			
+			<div class="ventures-grid">
+				{ventures.map((project) => {
+					const isLink = project.url !== '#';
+					const Tag = isLink ? 'a' : 'div';
+					return (
+						<Tag 
+							href={isLink ? project.url : undefined} 
+							class={`venture-card ${!isLink ? 'static' : ''}`}
+							target={isLink && project.url.startsWith('http') ? "_blank" : undefined}
+							rel={isLink ? "noreferrer" : undefined}
+						>
+							<div class="card-top">
+								<h3>{project.name}</h3>
+								<span class={`status-badge ${project.status.toLowerCase().replace(' ', '-')}`}>
+									{project.status}
+								</span>
+							</div>
+							<p>{project.description}</p>
+							{isLink && (
+								<div class="card-footer">
+									<span class="arrow">Explore &rarr;</span>
+								</div>
+							)}
+						</Tag>
+					);
+				})}
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<p>ZenXAyu Technologies.</p>
+	</footer>
+</Layout>
+
+<style>
+	.site-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 2rem 0;
+		margin-bottom: 4rem;
+	}
+
+	.logo {
+		font-family: 'Space Grotesk', sans-serif;
+		font-weight: 700;
+		font-size: 1.5rem;
+		letter-spacing: -0.02em;
+	}
+
+	.contact-link {
+		font-size: 0.9rem;
+		text-decoration: none;
+		opacity: 0.7;
+		transition: opacity 0.2s;
+	}
+
+	.contact-link:hover {
+		opacity: 1;
+	}
+
+	.hero {
+		margin-bottom: 8rem;
+	}
+
+	h1 {
+		font-size: clamp(3rem, 8vw, 6rem);
+		line-height: 1.1;
+		font-weight: 600;
+		letter-spacing: -0.03em;
+		margin: 0 0 2rem 0;
+		background: linear-gradient(to bottom right, #fff, #aaa);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+	}
+
+	.highlight {
+		color: var(--accent);
+		-webkit-text-fill-color: var(--accent);
+	}
+
+	.lead {
+		font-size: 1.25rem;
+		color: var(--text-muted);
+		max-width: 600px;
+		line-height: 1.6;
+	}
+
+	.section-header {
+		display: flex;
+		align-items: center;
+		gap: 2rem;
+		margin-bottom: 3rem;
+	}
+
+	.section-header h2 {
+		font-size: 1rem;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--text-muted);
+		margin: 0;
+		white-space: nowrap;
+	}
+
+	.line {
+		height: 1px;
+		background: var(--stroke);
+		width: 100%;
+	}
+
+	.ventures-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 2rem;
+	}
+
+	.venture-card {
+		display: flex;
+		flex-direction: column;
+		padding: 2rem;
+		border: 1px solid var(--stroke);
+		border-radius: 12px;
+		background: rgba(255, 255, 255, 0.02);
+		text-decoration: none;
+		transition: transform 0.2s, background 0.2s, border-color 0.2s;
+		min-height: 240px;
+	}
+
+	.venture-card:not(.static):hover {
+		transform: translateY(-4px);
+		background: rgba(255, 255, 255, 0.05);
+		border-color: rgba(255, 255, 255, 0.2);
+	}
+
+	.card-top {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		margin-bottom: 1rem;
+	}
+
+	.venture-card h3 {
+		margin: 0;
+		font-size: 1.5rem;
+		font-weight: 500;
+	}
+
+	.status-badge {
+		font-size: 0.75rem;
+		padding: 0.25rem 0.75rem;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.1);
+		color: var(--text-muted);
+	}
+
+	.status-badge.live {
+		background: rgba(84, 255, 225, 0.1);
+		color: #54ffe1;
+	}
+
+	.status-badge.soon {
+		background: rgba(143, 123, 255, 0.1);
+		color: #8f7bff;
+	}
+
+	.venture-card p {
+		color: var(--text-muted);
+		line-height: 1.5;
+		margin: 0 0 2rem 0;
+	}
+
+	.card-footer {
+		margin-top: auto;
+	}
+
+	.arrow {
+		font-size: 1.2rem;
+		opacity: 0;
+		transform: translateX(-10px);
+		transition: all 0.2s;
+		display: inline-block;
+	}
+
+	.venture-card:hover .arrow {
+		opacity: 1;
+		transform: translateX(0);
+	}
+
+	.site-footer {
+		margin-top: 6rem;
+		padding-top: 2rem;
+		border-top: 1px solid var(--stroke);
+		color: var(--text-muted);
+		font-size: 0.9rem;
+	}
+</style>
